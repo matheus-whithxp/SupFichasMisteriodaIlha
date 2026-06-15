@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel do Agente — Ilha de Sandora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <img src="Logo_Ilha_de_Sandora.png" alt="Logo Ilha de Sandora" class="logo" />
+  </header>
+
+  <main class="painel">
+
+    <div id="abas-container" class="abas-container" role="tablist" aria-label="Personagens"></div>
+    <div id="presets-container" class="presets-container"></div>
+
+    <!-- NOME -->
+    <section class="secao-nome">
+      <div class="label-linha">
+        <span class="label-secao">Nome do Agente</span>
+      </div>
+      <div
+        id="nome-edit"
+        class="nome-edit"
+        contenteditable="true"
+        spellcheck="false"
+        aria-label="Nome do personagem"
+        data-placeholder="Nome do agente..."
+      ></div>
+    </section>
+
+    <!-- BARRAS -->
+    <section class="secao-barras">
+
+      <!-- VIDA -->
+      <div class="bloco-barra bloco-vida">
+        <div class="barra-header">
+          <span class="barra-titulo">Vida</span>
+          <div class="barra-valores">
+            <span id="vida-atual" class="valor-atual vida-cor">100</span>
+            <span class="valor-sep">/</span>
+            <input id="vida-max-input" class="valor-max" type="number" min="1" value="100" aria-label="Vida máxima" />
+          </div>
+        </div>
+        <div class="barra-drag" id="vida-drag">
+          <div class="barra-track vida-track">
+            <div class="barra-fill vida-fill" id="vida-barra"></div>
+          </div>
+        </div>
+        <div class="barra-controles">
+          <button id="vida-menos" class="btn-ctrl" aria-label="Diminuir vida">−</button>
+          <button id="vida-mais"  class="btn-ctrl" aria-label="Aumentar vida">+</button>
+        </div>
+      </div>
+
+      <!-- SANIDADE -->
+      <div class="bloco-barra bloco-sanidade">
+        <div class="barra-header">
+          <span class="barra-titulo">Sanidade</span>
+          <div class="barra-valores">
+            <span id="sanidade-atual" class="valor-atual sanidade-cor">100</span>
+            <span class="valor-sep">/</span>
+            <input id="sanidade-max-input" class="valor-max" type="number" min="1" value="100" aria-label="Sanidade máxima" />
+          </div>
+        </div>
+        <div class="barra-drag" id="sanidade-drag">
+          <div class="barra-track sanidade-track">
+            <div class="barra-fill sanidade-fill" id="sanidade-barra"></div>
+          </div>
+        </div>
+        <div class="barra-controles">
+          <button id="sanidade-menos" class="btn-ctrl" aria-label="Diminuir sanidade">−</button>
+          <button id="sanidade-mais"  class="btn-ctrl" aria-label="Aumentar sanidade">+</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DIVISOR -->
+    <div class="divisor" aria-hidden="true"><span class="divisor-ornamento">✦</span></div>
+
+    <!-- ATRIBUTOS -->
+    <section class="secao-atributos">
+      <div class="label-linha">
+        <span class="label-secao">Atributos</span>
+      </div>
+      <div class="atributos-grid">
+        <div class="atributo-bloco">
+          <label class="atributo-nome" for="attr-forca">Força</label>
+          <input type="number" class="atributo-val" id="attr-forca" value="0" min="0" max="99" />
+        </div>
+        <div class="atributo-bloco">
+          <label class="atributo-nome" for="attr-agilidade">Agilidade</label>
+          <input type="number" class="atributo-val" id="attr-agilidade" value="0" min="0" max="99" />
+        </div>
+        <div class="atributo-bloco">
+          <label class="atributo-nome" for="attr-intelecto">Intelecto</label>
+          <input type="number" class="atributo-val" id="attr-intelecto" value="0" min="0" max="99" />
+        </div>
+        <div class="atributo-bloco">
+          <label class="atributo-nome" for="attr-presenca">Presença</label>
+          <input type="number" class="atributo-val" id="attr-presenca" value="0" min="0" max="99" />
+        </div>
+        <div class="atributo-bloco">
+          <label class="atributo-nome" for="attr-vigor">Vigor</label>
+          <input type="number" class="atributo-val" id="attr-vigor" value="0" min="0" max="99" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR -->
+    <div class="divisor" aria-hidden="true"><span class="divisor-ornamento">✦</span></div>
+
+    <!-- INVENTÁRIO -->
+    <section class="secao-inventario">
+      <div
+        class="inventario-header"
+        id="inventario-toggle"
+        role="button"
+        tabindex="0"
+        aria-expanded="true"
+        aria-controls="itens-list"
+      >
+        <span class="label-secao">Inventário</span>
+        <span class="inventario-icon" aria-hidden="true">▼</span>
+      </div>
+      <ul class="itens-list" id="itens-list" aria-label="Lista de itens">
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+        <li><span class="bullet-losango" aria-hidden="true"></span><div class="item-text" contenteditable="true" spellcheck="false"></div></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Painel do Agente</span>
+    <span>Paranoia ▲</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
